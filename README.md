@@ -59,6 +59,10 @@ The default build uses an ad hoc signature. macOS may block a downloaded build o
 
 TextEdit converted `ghbdtn rfr ltkf` to `привет как дела` during a typing test. The automated tests check both conversion directions with the installed layouts. A successful test does not establish compatibility with every editor. The dictionary evaluation can be skipped when a layout or dictionary is unavailable.
 
+## Why it exists
+
+I built ShiftMate for myself and have been using it on my own Mac. Then I learned about OpenAI's [Codex for Open Source](https://developers.openai.com/community/codex-for-oss) program and decided to share the app with everyone. This is the first project I have released as open source.
+
 ## How it works
 
 `SwitcherCore` is pure Swift with no system calls: key-to-character mapping built from the installed layouts, the typed-word buffer, the decision policy and the bigram model. `SwitcherMac` holds the event tap (listen-only), Accessibility reads and the two ways of writing: a verified Accessibility replacement, and Backspace plus Unicode key events for fields that cannot be edited that way. `scripts/train_bigrams.py` regenerates the letter statistics from any Russian text folder and an English word list.
